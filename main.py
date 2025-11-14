@@ -9,7 +9,7 @@ from html_lexer import lexer
 
 def main():
     print("=== HTML Syntax Validator (PLY Tool) ===")
-    print("Enter your HTML snippet below. Press Ctrl+D (Mac/Linux) or Ctrl+Z + Enter (Windows) when done.\n")
+    print("Enter your HTML snippet below. Press Ctrl+Z + Enter (Windows) when done.\n")
 
     import sys
     html_input = sys.stdin.read()
