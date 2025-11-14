@@ -1,0 +1,222 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> document
+Rule 1     document -> elements
+Rule 2     elements -> element elements
+Rule 3     elements -> <empty>
+Rule 4     element -> open_tag content close_tag
+Rule 5     open_tag -> TAG_OPEN TAG_NAME opt_attr TAG_CLOSE
+Rule 6     close_tag -> TAG_END_OPEN TAG_NAME TAG_CLOSE
+Rule 7     opt_attr -> ID_ATTR EQUALS STRING
+Rule 8     opt_attr -> <empty>
+Rule 9     content -> TEXT
+Rule 10    content -> elements
+
+Terminals, with rules where they appear
+
+EQUALS               : 7
+ID_ATTR              : 7
+STRING               : 7
+TAG_CLOSE            : 5 6
+TAG_END_OPEN         : 6
+TAG_NAME             : 5 6
+TAG_OPEN             : 5
+TEXT                 : 9
+error                : 
+
+Nonterminals, with rules where they appear
+
+close_tag            : 4
+content              : 4
+document             : 0
+element              : 2
+elements             : 1 2 10
+open_tag             : 4
+opt_attr             : 5
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . document
+    (1) document -> . elements
+    (2) elements -> . element elements
+    (3) elements -> .
+    (4) element -> . open_tag content close_tag
+    (5) open_tag -> . TAG_OPEN TAG_NAME opt_attr TAG_CLOSE
+
+    $end            reduce using rule 3 (elements -> .)
+    TAG_OPEN        shift and go to state 5
+
+    document                       shift and go to state 1
+    elements                       shift and go to state 2
+    element                        shift and go to state 3
+    open_tag                       shift and go to state 4
+
+state 1
+
+    (0) S' -> document .
+
+
+
+state 2
+
+    (1) document -> elements .
+
+    $end            reduce using rule 1 (document -> elements .)
+
+
+state 3
+
+    (2) elements -> element . elements
+    (2) elements -> . element elements
+    (3) elements -> .
+    (4) element -> . open_tag content close_tag
+    (5) open_tag -> . TAG_OPEN TAG_NAME opt_attr TAG_CLOSE
+
+    $end            reduce using rule 3 (elements -> .)
+    TAG_END_OPEN    reduce using rule 3 (elements -> .)
+    TAG_OPEN        shift and go to state 5
+
+    element                        shift and go to state 3
+    elements                       shift and go to state 6
+    open_tag                       shift and go to state 4
+
+state 4
+
+    (4) element -> open_tag . content close_tag
+    (9) content -> . TEXT
+    (10) content -> . elements
+    (2) elements -> . element elements
+    (3) elements -> .
+    (4) element -> . open_tag content close_tag
+    (5) open_tag -> . TAG_OPEN TAG_NAME opt_attr TAG_CLOSE
+
+    TEXT            shift and go to state 8
+    TAG_END_OPEN    reduce using rule 3 (elements -> .)
+    TAG_OPEN        shift and go to state 5
+
+    open_tag                       shift and go to state 4
+    content                        shift and go to state 7
+    elements                       shift and go to state 9
+    element                        shift and go to state 3
+
+state 5
+
+    (5) open_tag -> TAG_OPEN . TAG_NAME opt_attr TAG_CLOSE
+
+    TAG_NAME        shift and go to state 10
+
+
+state 6
+
+    (2) elements -> element elements .
+
+    $end            reduce using rule 2 (elements -> element elements .)
+    TAG_END_OPEN    reduce using rule 2 (elements -> element elements .)
+
+
+state 7
+
+    (4) element -> open_tag content . close_tag
+    (6) close_tag -> . TAG_END_OPEN TAG_NAME TAG_CLOSE
+
+    TAG_END_OPEN    shift and go to state 12
+
+    close_tag                      shift and go to state 11
+
+state 8
+
+    (9) content -> TEXT .
+
+    TAG_END_OPEN    reduce using rule 9 (content -> TEXT .)
+
+
+state 9
+
+    (10) content -> elements .
+
+    TAG_END_OPEN    reduce using rule 10 (content -> elements .)
+
+
+state 10
+
+    (5) open_tag -> TAG_OPEN TAG_NAME . opt_attr TAG_CLOSE
+    (7) opt_attr -> . ID_ATTR EQUALS STRING
+    (8) opt_attr -> .
+
+    ID_ATTR         shift and go to state 14
+    TAG_CLOSE       reduce using rule 8 (opt_attr -> .)
+
+    opt_attr                       shift and go to state 13
+
+state 11
+
+    (4) element -> open_tag content close_tag .
+
+    TAG_OPEN        reduce using rule 4 (element -> open_tag content close_tag .)
+    $end            reduce using rule 4 (element -> open_tag content close_tag .)
+    TAG_END_OPEN    reduce using rule 4 (element -> open_tag content close_tag .)
+
+
+state 12
+
+    (6) close_tag -> TAG_END_OPEN . TAG_NAME TAG_CLOSE
+
+    TAG_NAME        shift and go to state 15
+
+
+state 13
+
+    (5) open_tag -> TAG_OPEN TAG_NAME opt_attr . TAG_CLOSE
+
+    TAG_CLOSE       shift and go to state 16
+
+
+state 14
+
+    (7) opt_attr -> ID_ATTR . EQUALS STRING
+
+    EQUALS          shift and go to state 17
+
+
+state 15
+
+    (6) close_tag -> TAG_END_OPEN TAG_NAME . TAG_CLOSE
+
+    TAG_CLOSE       shift and go to state 18
+
+
+state 16
+
+    (5) open_tag -> TAG_OPEN TAG_NAME opt_attr TAG_CLOSE .
+
+    TEXT            reduce using rule 5 (open_tag -> TAG_OPEN TAG_NAME opt_attr TAG_CLOSE .)
+    TAG_OPEN        reduce using rule 5 (open_tag -> TAG_OPEN TAG_NAME opt_attr TAG_CLOSE .)
+    TAG_END_OPEN    reduce using rule 5 (open_tag -> TAG_OPEN TAG_NAME opt_attr TAG_CLOSE .)
+
+
+state 17
+
+    (7) opt_attr -> ID_ATTR EQUALS . STRING
+
+    STRING          shift and go to state 19
+
+
+state 18
+
+    (6) close_tag -> TAG_END_OPEN TAG_NAME TAG_CLOSE .
+
+    TAG_OPEN        reduce using rule 6 (close_tag -> TAG_END_OPEN TAG_NAME TAG_CLOSE .)
+    $end            reduce using rule 6 (close_tag -> TAG_END_OPEN TAG_NAME TAG_CLOSE .)
+    TAG_END_OPEN    reduce using rule 6 (close_tag -> TAG_END_OPEN TAG_NAME TAG_CLOSE .)
+
+
+state 19
+
+    (7) opt_attr -> ID_ATTR EQUALS STRING .
+
+    TAG_CLOSE       reduce using rule 7 (opt_attr -> ID_ATTR EQUALS STRING .)
+
